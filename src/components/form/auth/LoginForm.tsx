@@ -35,15 +35,6 @@ export default function LoginForm() {
       if (response.ok) {
         console.log("=== UserLoginData: ", responseData);
         return responseData;
-      } else {
-        console.log("=== UserLoginError: ", responseData);
-        const message =
-          responseData?.error?.description ||
-          responseData?.message ||
-          "Login failed";
-        setErrorMessage(
-          typeof message === "string" ? message : JSON.stringify(message)
-        );
       }
     } catch (error) {
       console.log(error);
