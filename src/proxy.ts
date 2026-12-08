@@ -10,7 +10,10 @@ export function proxy(request: NextRequest) {
   const refreshToken = request.cookies.get('refresh_token_here');
   console.log(`====> RefreshToken in Proxy: ${refreshToken} <===`)
 
-  if(!refreshToken?.value && request.nextUrl.pathname.startsWith('/dashboard')){
+  // Temporarily allow /dashboard/data-table without login while the ishop server is down
+  const isDataTableRoute = request.nextUrl.pathname.startsWith('/dashboard/data-table');
+
+  if(!refreshToken?.value && request.nextUrl.pathname.startsWith('/dashboard') && !isDataTableRoute){
 
     return NextResponse.redirect(new URL('/login', request.url))
 
