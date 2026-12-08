@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { columns, type ProductTableType } from "./columns";
 import { DataTable } from "./data-table";
 
@@ -8,13 +9,18 @@ async function getData(): Promise<{ products: ProductTableType[] }> {
   return data;
 }
 
-export default async function ProductTablePage() {
-    const data = await getData()
-    console.log(`-----> Data table here : `, data)
+async function ProductTableContent() {
+  const data = await getData();
 
+  return <DataTable columns={columns} data={data?.products ?? []} />;
+}
+
+export default function ProductTablePage() {
   return (
     <div className="container mx-auto py-10">
-        <DataTable columns={columns} data={data?.products} />
+      <Suspense fallback={<p className="text-sm text-muted-foreground">Loading products...</p>}>
+        <ProductTableContent />
+      </Suspense>
     </div>
   );
 }
